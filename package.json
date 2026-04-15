@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "turbo lint",
+    "lint": "eslint .",
     "test": "turbo test",
     "prepare": "husky"
   },
@@ -16,17 +16,18 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@flow/eslint-config": "workspace:*",
     "@types/node": "^22.10.0",
     "eslint": "^9.16.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
+    "prettier": "^3.8.3",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "turbo": "^2.3.3",
-    "typescript": "^5.7.3",
-    "@flow/eslint-config": "workspace:*"
+    "typescript": "^5.7.3"
   },
   "lint-staged": {
-    "*.ts": "eslint --fix"
+    "*.ts": "eslint . --fix"
   }
 }

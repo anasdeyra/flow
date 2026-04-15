@@ -6,6 +6,8 @@
   "main": "base.js",
   "dependencies": {
     "eslint": "^9.16.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
     "globals": "^15.13.0",
     "typescript-eslint": "^8.17.0"
   }

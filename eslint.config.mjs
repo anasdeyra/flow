@@ -1,5 +1,3 @@
-import { baseConfig } from '@flow/eslint-config/base.js';
+import { baseConfig } from "@flow/eslint-config/base.js";
 
-export default [
-  ...baseConfig,
-];
+export default [...baseConfig];
