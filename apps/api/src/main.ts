@@ -1,6 +1,7 @@
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module";
 import { log } from "@flow/core";
+import { env } from "./env";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -8,11 +9,10 @@ async function bootstrap() {
   // Set global prefix for all routes
   app.setGlobalPrefix("api");
 
-  // Use 3003 as a stable fallback to avoid EADDRINUSE conflicts
-  const port = process.env.PORT ?? 3003;
+  const port = env.PORT;
   await app.listen(port);
 
-  log(`Server running on http://localhost:${port}/api`);
+  log(`Server running in ${env.NODE_ENV} mode on http://localhost:${port}/api`);
 }
 
 bootstrap();
