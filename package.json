@@ -23,7 +23,8 @@
     "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "turbo": "^2.3.3",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "@flow/eslint-config": "workspace:*"
   },
   "lint-staged": {
     "*.ts": "eslint --fix"
