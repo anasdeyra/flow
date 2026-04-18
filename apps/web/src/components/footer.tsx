@@ -1,4 +1,4 @@
-import { Kanban } from "lucide-react"
+import { Kanban } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,13 +9,21 @@ export function Footer() {
             <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
               <Kanban className="size-4 text-primary-foreground" />
             </div>
-            <span className="text-base font-bold tracking-tight text-foreground">flow</span>
+            <span className="text-base font-bold tracking-tight text-foreground">
+              flow
+            </span>
           </div>
-          
+
           <div className="flex gap-8 text-sm font-medium text-muted-foreground">
-             <a href="#" className="hover:text-foreground transition-colors">Twitter</a>
-             <a href="#" className="hover:text-foreground transition-colors">GitHub</a>
-             <a href="#" className="hover:text-foreground transition-colors">Discord</a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Twitter
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              GitHub
+            </a>
+            <a href="#" className="hover:text-foreground transition-colors">
+              Discord
+            </a>
           </div>
 
           <p className="text-xs text-muted-foreground">
@@ -24,5 +32,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

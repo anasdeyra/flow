@@ -1,23 +1,23 @@
-import { Moon, Sun } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { useTheme } from "@/components/theme-provider"
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
 
 export function ModeToggle() {
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme } = useTheme();
 
   const toggleTheme = () => {
     // If the theme is currently system, we resolve what it is right now
     // and then switch to the opposite.
-    let currentResolvedTheme = theme
+    let currentResolvedTheme = theme;
     if (theme === "system") {
       currentResolvedTheme = window.matchMedia("(prefers-color-scheme: dark)")
         .matches
         ? "dark"
-        : "light"
+        : "light";
     }
 
-    setTheme(currentResolvedTheme === "light" ? "dark" : "light")
-  }
+    setTheme(currentResolvedTheme === "light" ? "dark" : "light");
+  };
 
   return (
     <Button
@@ -31,5 +31,5 @@ export function ModeToggle() {
       <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
       <span className="sr-only">Toggle theme</span>
     </Button>
-  )
+  );
 }

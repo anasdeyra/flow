@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router"
-import { LandingPage } from "@/pages/landing"
+import { BrowserRouter, Routes, Route } from "react-router";
+import { LandingPage } from "@/pages/landing";
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

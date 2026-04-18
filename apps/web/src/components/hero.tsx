@@ -1,5 +1,3 @@
-import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
 import { SocialAuthButton } from "./auth/social-auth-button";
 
 export function Hero() {
@@ -22,8 +20,9 @@ export function Hero() {
             </span>
           </h1>
           <p className="mt-8 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
-            Flow is the ultra-fast way for teams to plan, track, and deliver software. No more
-            complex configurations. Just pure engineering focus.
+            Flow is the ultra-fast way for teams to plan, track, and deliver
+            software. No more complex configurations. Just pure engineering
+            focus.
           </p>
           <div className="mt-10 flex items-center justify-center gap-x-6">
             <SocialAuthButton

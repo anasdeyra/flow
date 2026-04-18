@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 
 import {
   Card,
@@ -8,13 +8,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   type ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
+} from "@/components/ui/chart";
 
 const chartData = [
   { month: "January", resolved: 186, ongoing: 80 },
@@ -23,7 +23,7 @@ const chartData = [
   { month: "April", resolved: 73, ongoing: 190 },
   { month: "May", resolved: 209, ongoing: 130 },
   { month: "June", resolved: 214, ongoing: 140 },
-]
+];
 
 const chartConfig = {
   resolved: {
@@ -34,7 +34,7 @@ const chartConfig = {
     label: "Ongoing Work",
     color: "var(--chart-2)",
   },
-} satisfies ChartConfig
+} satisfies ChartConfig;
 
 export function ProjectChart() {
   return (
@@ -46,7 +46,10 @@ export function ProjectChart() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="aspect-[4/3] w-full max-h-[400px]">
+        <ChartContainer
+          config={chartConfig}
+          className="aspect-[4/3] w-full max-h-[400px]"
+        >
           <AreaChart
             accessibilityLayer
             data={chartData}
@@ -54,7 +57,7 @@ export function ProjectChart() {
               left: 0,
               right: 0,
               top: 20,
-              bottom: 0
+              bottom: 0,
             }}
           >
             <defs>
@@ -83,11 +86,11 @@ export function ProjectChart() {
                 />
               </linearGradient>
             </defs>
-            <CartesianGrid 
-              vertical={false} 
-              strokeDasharray="3 3" 
-              stroke="currentColor" 
-              className="text-foreground/[0.03]" 
+            <CartesianGrid
+              vertical={false}
+              strokeDasharray="3 3"
+              stroke="currentColor"
+              className="text-foreground/[0.03]"
             />
             <XAxis
               dataKey="month"
@@ -98,10 +101,14 @@ export function ProjectChart() {
               className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground/40"
             />
             <ChartTooltip
-              cursor={{ stroke: 'var(--chart-1)', strokeWidth: 1, strokeDasharray: '4 4' }}
+              cursor={{
+                stroke: "var(--chart-1)",
+                strokeWidth: 1,
+                strokeDasharray: "4 4",
+              }}
               content={
-                <ChartTooltipContent 
-                  indicator="line" 
+                <ChartTooltipContent
+                  indicator="line"
                   className="bg-background/80 backdrop-blur-xl border-foreground/10 rounded-xl shadow-2xl"
                 />
               }
@@ -130,5 +137,5 @@ export function ProjectChart() {
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }
