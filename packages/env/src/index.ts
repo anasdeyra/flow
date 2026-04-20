@@ -12,6 +12,7 @@ export const globalEnvSchema = z.object({
     .enum(["development", "production", "test"])
     .default("development"),
   PORT: z.coerce.number().default(3000),
+  DATABASE_URL: z.string().default("sqlite.db"),
 });
 
 /**
