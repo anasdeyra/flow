@@ -2,6 +2,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Loader2, Github } from "lucide-react";
+import { env } from "@flow/env";
 
 interface SocialAuthButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   provider?: "gitlab" | "github";
@@ -23,10 +24,8 @@ export function SocialAuthButton({
 
   const handleAuth = () => {
     setIsLoading(true);
-    // Simulated OAuth flow
-    setTimeout(() => {
-      window.location.href = "/dashboard"; // Simulated redirect
-    }, 1500);
+    // Real OAuth flow - redirect to backend
+    window.location.href = `${env.VITE_API_BASE_URL}/api/auth/${provider}`;
   };
 
   const icons = {
@@ -84,7 +83,7 @@ export function SocialAuthButton({
 
       {/* Premium Shimmer Effect */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-md">
-        <div className="absolute top-0 -left-[100%] w-full h-[500%] bg-gradient-to-r from-transparent via-white/10 to-transparent rotate-12 transition-all duration-[1500ms] animate-shimmer" />
+        <div className="absolute top-0 -left-full w-full h-[500%] bg-linear-to-r from-transparent via-white/10 to-transparent rotate-12 transition-all duration-1500 animate-shimmer" />
       </div>
     </Button>
   );

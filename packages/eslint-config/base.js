@@ -12,6 +12,7 @@ export const baseConfig = tseslint.config(
       globals: {
         ...globals.node,
         ...globals.jest,
+        ...globals.browser,
       },
       ecmaVersion: 2022,
       sourceType: "module",
@@ -24,11 +25,22 @@ export const baseConfig = tseslint.config(
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": [
         "error",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          ignoreRestSiblings: true,
+        },
       ],
+      "prettier/prettier": ["error", { endOfLine: "auto" }],
     },
   },
   {
-    ignores: ["**/dist/**", "**/node_modules/**", "**/.turbo/**"],
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/.turbo/**",
+      "**/routeTree.gen.ts",
+      "**/build/**",
+    ],
   },
 );

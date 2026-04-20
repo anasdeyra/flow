@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "@tanstack/react-router";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Kanban } from "lucide-react";
 import { SocialAuthButton } from "./auth/social-auth-button";
@@ -14,7 +14,7 @@ export function Navbar() {
           <div className="flex size-9 items-center justify-center rounded-lg bg-primary">
             <Kanban className="size-5 text-primary-foreground" />
           </div>
-          <span className="text-xl font-bold tracking-[-0.03em] bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
+          <span className="text-xl font-bold tracking-[-0.03em] bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
             flow
           </span>
         </Link>

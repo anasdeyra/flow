@@ -1,37 +1,34 @@
-import { z } from "zod";
-import * as dotenv from "dotenv";
+import { createEnv } from "./schema";
 
-// Load environment variables from .env file into process.env
-dotenv.config({ path: [".env.local", ".env"] });
-
-/**
- * Global shared environment variables across the monorepo.
- */
-export const globalEnvSchema = z.object({
-  NODE_ENV: z
-    .enum(["development", "production", "test"])
-    .default("development"),
-  PORT: z.coerce.number().default(3000),
-  DATABASE_URL: z.string().default("sqlite.db"),
-});
+// Export everything from schema for isomorphic use
+export * from "./schema";
 
 /**
- * Creates and parses app-specific environment variables merged with the global ones.
- * @param appSchema App-specific Zod schema object
- * @returns The strongly-typed environment variables
+ * Node-only initialization
  */
-export function createEnv<T extends z.ZodRawShape>(appSchema: T = {} as T) {
-  const finalSchema = globalEnvSchema.extend(appSchema);
+function initializeNodeEnv() {
+  if (typeof window === "undefined") {
+    // Only import these on the server to avoid breaking the browser
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const dotenv = require("dotenv");
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const path = require("path");
 
-  const parsed = finalSchema.safeParse(process.env);
-
-  if (!parsed.success) {
-    console.error(
-      "❌ Invalid environment variables:",
-      parsed.error.flatten().fieldErrors,
-    );
-    throw new Error("Invalid environment variables");
+    dotenv.config({ path: path.resolve(process.cwd(), "../../.env") });
+    dotenv.config({ path: path.resolve(process.cwd(), "../../.env.local") });
+    dotenv.config();
   }
-
-  return parsed.data;
 }
+
+// Call initialization
+initializeNodeEnv();
+
+/**
+ * Default environment instance.
+ * On server: Uses process.env
+ * On client: Uses import.meta.env (injected by Vite)
+ */
+export const env = createEnv(
+  {},
+  typeof window === "undefined" ? process.env : (import.meta as any).env || {},
+);

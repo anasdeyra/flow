@@ -5,9 +5,13 @@
     { "path": "./tsconfig.node.json" }
   ],
   "compilerOptions": {
+    "module": "preserve",
     "baseUrl": ".",
+    "moduleResolution": "bundler",
+    "strictNullChecks": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@flow/*": ["../../packages/*/src"]
     }
   }
 }

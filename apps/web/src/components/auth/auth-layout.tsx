@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "@tanstack/react-router";
 import { Kanban, ArrowLeft } from "lucide-react";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
@@ -21,8 +21,8 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
         <div className="absolute bottom-[-10%] left-[20%] h-[60%] w-[45%] rounded-full bg-primary/15 dark:bg-primary/10 blur-[120px] animate-blob animation-delay-4000" />
 
         {/* Soft Split Transition (No hard border) */}
-        <div className="hidden lg:block absolute inset-y-0 left-0 w-[55%] bg-black/5 dark:bg-black/40 z-[1] transition-colors duration-500" />
-        <div className="hidden lg:block absolute inset-y-0 left-[55%] w-px bg-gradient-to-b from-transparent via-foreground/5 dark:via-white/5 to-transparent z-[2]" />
+        <div className="hidden lg:block absolute inset-y-0 left-0 w-[55%] bg-black/5 dark:bg-black/40 z-1 transition-colors duration-500" />
+        <div className="hidden lg:block absolute inset-y-0 left-[55%] w-px bg-linear-to-b from-transparent via-foreground/5 dark:via-white/5 to-transparent z-2" />
       </div>
 
       {/* Visual Grain Overlay (Truly Global) */}
@@ -71,7 +71,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
                 <Kanban className="size-7 text-primary-foreground" />
               </div>
             </Link>
-            <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold tracking-tight bg-linear-to-br from-foreground to-foreground/60 bg-clip-text text-transparent">
               {title}
             </h1>
             <p className="text-muted-foreground text-sm max-w-[320px]">
@@ -81,7 +81,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
 
           {/* Header for Desktop */}
           <div className="hidden lg:block space-y-2 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
-            <h1 className="text-4xl font-bold tracking-[ -0.02em] bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold tracking-[ -0.02em] bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent">
               {title}
             </h1>
             <p className="text-muted-foreground text-sm leading-relaxed">
@@ -91,7 +91,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
 
           <div className="bg-muted/30 dark:bg-muted/40 p-8 rounded-[2.5rem] border border-black/5 dark:border-white/5 backdrop-blur-3xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] dark:shadow-[0_32px_64px_-16px_rgba(0,0,0,0.3)] relative overflow-hidden group/card animate-in fade-in zoom-in-95 duration-1000 delay-300 transition-colors">
             {/* Subtle Border Glow */}
-            <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-700" />
+            <div className="absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-primary/30 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-700" />
 
             <div className="relative z-10">{children}</div>
           </div>
