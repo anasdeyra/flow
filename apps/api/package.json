@@ -16,8 +16,7 @@
   "dependencies": {
     "@discordjs/rest": "^2.6.1",
     "@flow/contract": "workspace:^",
-    "@flow/core": "workspace:*",
-    "@flow/env": "workspace:*",
+"@flow/env": "workspace:*",
     "@gitbeaker/rest": "^43.8.0",
     "@linear/sdk": "^82.0.0",
     "@nestjs/common": "^11.0.0",

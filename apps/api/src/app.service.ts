@@ -1,17 +1,16 @@
 import { Injectable } from "@nestjs/common";
-import { getVersion } from "@flow/core";
 
 @Injectable()
 export class AppService {
   getStatus(): object {
     return {
       app: "@flow/api",
-      version: getVersion(),
+      version: "1.0.0",
       timestamp: new Date().toISOString(),
     };
   }
 
   getVersion(): string {
-    return getVersion();
+    return "1.0.0";
   }
 }
