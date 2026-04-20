@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardIntegrationsRouteImport } from './routes/dashboard.integrations'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as DashboardIntegrationsIndexRouteImport } from './routes/dashboard.integrations.index'
+import { Route as DashboardIntegrationsLinearRouteImport } from './routes/dashboard.integrations.linear'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
@@ -23,39 +27,91 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardIntegrationsRoute = DashboardIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardIntegrationsIndexRoute =
+  DashboardIntegrationsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => DashboardIntegrationsRoute,
+  } as any)
+const DashboardIntegrationsLinearRoute =
+  DashboardIntegrationsLinearRouteImport.update({
+    id: '/linear',
+    path: '/linear',
+    getParentRoute: () => DashboardIntegrationsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
+  '/dashboard/integrations': typeof DashboardIntegrationsRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/integrations/linear': typeof DashboardIntegrationsLinearRoute
+  '/dashboard/integrations/': typeof DashboardIntegrationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/integrations/linear': typeof DashboardIntegrationsLinearRoute
+  '/dashboard/integrations': typeof DashboardIntegrationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRoute
+  '/dashboard': typeof DashboardRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
+  '/dashboard/integrations': typeof DashboardIntegrationsRouteWithChildren
+  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/integrations/linear': typeof DashboardIntegrationsLinearRoute
+  '/dashboard/integrations/': typeof DashboardIntegrationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/auth/callback'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/auth/callback'
+    | '/dashboard/integrations'
+    | '/dashboard/'
+    | '/dashboard/integrations/linear'
+    | '/dashboard/integrations/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/auth/callback'
-  id: '__root__' | '/' | '/dashboard' | '/auth/callback'
+  to:
+    | '/'
+    | '/auth/callback'
+    | '/dashboard'
+    | '/dashboard/integrations/linear'
+    | '/dashboard/integrations'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/auth/callback'
+    | '/dashboard/integrations'
+    | '/dashboard/'
+    | '/dashboard/integrations/linear'
+    | '/dashboard/integrations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DashboardRoute: typeof DashboardRoute
+  DashboardRoute: typeof DashboardRouteWithChildren
   AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
@@ -75,6 +131,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/integrations': {
+      id: '/dashboard/integrations'
+      path: '/integrations'
+      fullPath: '/dashboard/integrations'
+      preLoaderRoute: typeof DashboardIntegrationsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/auth/callback': {
       id: '/auth/callback'
       path: '/auth/callback'
@@ -82,12 +152,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard/integrations/': {
+      id: '/dashboard/integrations/'
+      path: '/'
+      fullPath: '/dashboard/integrations/'
+      preLoaderRoute: typeof DashboardIntegrationsIndexRouteImport
+      parentRoute: typeof DashboardIntegrationsRoute
+    }
+    '/dashboard/integrations/linear': {
+      id: '/dashboard/integrations/linear'
+      path: '/linear'
+      fullPath: '/dashboard/integrations/linear'
+      preLoaderRoute: typeof DashboardIntegrationsLinearRouteImport
+      parentRoute: typeof DashboardIntegrationsRoute
+    }
   }
 }
 
+interface DashboardIntegrationsRouteChildren {
+  DashboardIntegrationsLinearRoute: typeof DashboardIntegrationsLinearRoute
+  DashboardIntegrationsIndexRoute: typeof DashboardIntegrationsIndexRoute
+}
+
+const DashboardIntegrationsRouteChildren: DashboardIntegrationsRouteChildren = {
+  DashboardIntegrationsLinearRoute: DashboardIntegrationsLinearRoute,
+  DashboardIntegrationsIndexRoute: DashboardIntegrationsIndexRoute,
+}
+
+const DashboardIntegrationsRouteWithChildren =
+  DashboardIntegrationsRoute._addFileChildren(
+    DashboardIntegrationsRouteChildren,
+  )
+
+interface DashboardRouteChildren {
+  DashboardIntegrationsRoute: typeof DashboardIntegrationsRouteWithChildren
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardIntegrationsRoute: DashboardIntegrationsRouteWithChildren,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DashboardRoute: DashboardRoute,
+  DashboardRoute: DashboardRouteWithChildren,
   AuthCallbackRoute: AuthCallbackRoute,
 }
 export const routeTree = rootRouteImport

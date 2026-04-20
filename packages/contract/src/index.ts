@@ -12,6 +12,7 @@ export const UserSchema = z.object({
   name: z.string().nullable(),
   avatarUrl: z.string().nullable(),
   createdAt: z.date().or(z.string()),
+  accounts: z.array(z.string()).optional(),
 });
 
 export const AccountSchema = z.object({
@@ -55,6 +56,24 @@ export const contract = c.router({
         401: z.object({ message: z.string() }),
       },
       summary: "Manually link an account using an API key",
+    },
+  },
+  integrations: {
+    getLinearTeams: {
+      method: "GET",
+      path: "/integrations/linear/teams",
+      responses: {
+        200: z.array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+            key: z.string(),
+            organizationName: z.string().optional(),
+          }),
+        ),
+        401: z.object({ message: z.string() }),
+      },
+      summary: "Get all Linear teams for the linked account",
     },
   },
 });

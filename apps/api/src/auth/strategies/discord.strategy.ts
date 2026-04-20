@@ -16,6 +16,13 @@ export class DiscordStrategy extends PassportStrategy(Strategy, "discord") {
     });
   }
 
+  authenticate(req: any, options: any) {
+    if (req.query.token) {
+      options.state = req.query.token;
+    }
+    super.authenticate(req, options);
+  }
+
   async validate(
     req: any,
     accessToken: string,

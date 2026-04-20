@@ -57,9 +57,10 @@ export class AuthController {
   async authHandler(@Req() req): Promise<any> {
     return tsRestHandler(contract.auth, {
       getMe: async () => {
+        const user = await this.authService.getUserWithAccounts(req.user.id);
         return {
           status: 200,
-          body: req.user,
+          body: user,
         };
       },
       linkManual: async ({ body }) => {

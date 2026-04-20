@@ -14,7 +14,12 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     @Inject(DRIZZLE) private db: BetterSQLite3Database<typeof schema>,
   ) {
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        (req) => {
+          return (req.query as any)?.token || (req.query as any)?.state || null;
+        },
+      ]),
       ignoreExpiration: false,
       secretOrKey: env.JWT_SECRET,
     });

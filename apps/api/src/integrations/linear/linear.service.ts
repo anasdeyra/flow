@@ -28,6 +28,19 @@ export class LinearService {
     });
   }
 
+  async getTeams(userId: number) {
+    const client = await this.getClient(userId);
+    const org = await client.organization;
+    const teams = await client.teams();
+
+    return teams.nodes.map((team) => ({
+      id: team.id,
+      name: team.name,
+      key: team.key,
+      organizationName: org.name,
+    }));
+  }
+
   async handleWebhook(payload: any) {
     // TODO: Implement webhook logic for Linear using SDK types if available
     console.log("Linear Webhook received:", payload);

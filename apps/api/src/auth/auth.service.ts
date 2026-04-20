@@ -149,4 +149,24 @@ export class AuthService {
 
     throw new Error(`Manual linking not supported for provider: ${provider}`);
   }
+
+  async getUserWithAccounts(userId: number) {
+    const [user] = await this.db
+      .select()
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    if (!user) return null;
+
+    const linkedAccounts = await this.db
+      .select({ provider: accounts.provider })
+      .from(accounts)
+      .where(eq(accounts.userId, userId));
+
+    return {
+      ...user,
+      accounts: linkedAccounts.map((a) => a.provider),
+    };
+  }
 }
