@@ -1,8 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChevronLeft, Boxes, Hash, ExternalLink, RefreshCw } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  ChevronLeft,
+  Boxes,
+  Hash,
+  ExternalLink,
+  RefreshCw,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/dashboard/integrations/linear")({
@@ -10,7 +22,13 @@ export const Route = createFileRoute("/dashboard/integrations/linear")({
 });
 
 function LinearConfigPage() {
-  const { data: teams, isLoading, error, refetch, isFetching } = api.integrations.getLinearTeams.useQuery(["linear-teams"]);
+  const {
+    data: teams,
+    isLoading,
+    error,
+    refetch,
+    isFetching,
+  } = api.integrations.getLinearTeams.useQuery(["linear-teams"]);
 
   if (isLoading) {
     return (
@@ -26,9 +44,16 @@ function LinearConfigPage() {
   if (error) {
     return (
       <div className="p-8 text-center">
-        <h2 className="text-xl font-bold text-destructive">Failed to load Linear teams</h2>
-        <p className="text-muted-foreground mt-2">{(error as any)?.body?.message || "Please make sure your account is correctly linked."}</p>
-        <Button className="mt-4" onClick={() => refetch()}>Retry</Button>
+        <h2 className="text-xl font-bold text-destructive">
+          Failed to load Linear teams
+        </h2>
+        <p className="text-muted-foreground mt-2">
+          {(error as any)?.body?.message ||
+            "Please make sure your account is correctly linked."}
+        </p>
+        <Button className="mt-4" onClick={() => refetch()}>
+          Retry
+        </Button>
       </div>
     );
   }
@@ -44,16 +69,33 @@ function LinearConfigPage() {
           </Button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-bold tracking-tight">Linear Configuration</h1>
-              <Badge variant="outline" className="bg-primary/5 text-primary border-primary/10"> Beta </Badge>
+              <h1 className="text-3xl font-bold tracking-tight">
+                Linear Configuration
+              </h1>
+              <Badge
+                variant="outline"
+                className="bg-primary/5 text-primary border-primary/10"
+              >
+                {" "}
+                Beta{" "}
+              </Badge>
             </div>
             <p className="text-muted-foreground mt-1">
-              Currently connected to <span className="font-medium text-foreground">{teams?.body?.[0]?.organizationName || "your workspace"}</span>
+              Currently connected to{" "}
+              <span className="font-medium text-foreground">
+                {teams?.body?.[0]?.organizationName || "your workspace"}
+              </span>
             </p>
           </div>
         </div>
-        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="gap-2">
-          <RefreshCw className={`size-4 ${isFetching ? 'animate-spin' : ''}`} />
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => refetch()}
+          disabled={isFetching}
+          className="gap-2"
+        >
+          <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`} />
           Refresh
         </Button>
       </div>
@@ -66,14 +108,26 @@ function LinearConfigPage() {
           </h2>
           <div className="grid gap-4 md:grid-cols-2">
             {teams?.body?.map((team) => (
-              <Card key={team.id} className="group border-foreground/5 bg-muted/10 hover:bg-muted/20 transition-all">
+              <Card
+                key={team.id}
+                className="group border-foreground/5 bg-muted/10 hover:bg-muted/20 transition-all"
+              >
                 <CardHeader className="pb-2">
                   <div className="flex justify-between items-start">
                     <div className="size-10 rounded-lg bg-background border border-foreground/5 flex items-center justify-center font-bold text-primary shadow-sm">
                       {team.key}
                     </div>
-                    <Button variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity" asChild>
-                      <a href={`https://linear.app/team/${team.key}`} target="_blank" rel="noreferrer">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity"
+                      asChild
+                    >
+                      <a
+                        href={`https://linear.app/team/${team.key}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
                         <ExternalLink className="size-4" />
                       </a>
                     </Button>
@@ -86,8 +140,16 @@ function LinearConfigPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between mt-2 pt-4 border-t border-foreground/5">
-                    <span className="text-xs text-muted-foreground italic">Workspaces integration active</span>
-                    <Button variant="secondary" size="sm" className="h-8 text-xs">Set as Default</Button>
+                    <span className="text-xs text-muted-foreground italic">
+                      Workspaces integration active
+                    </span>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="h-8 text-xs"
+                    >
+                      Set as Default
+                    </Button>
                   </div>
                 </CardContent>
               </Card>

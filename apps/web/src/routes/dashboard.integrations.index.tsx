@@ -1,7 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SocialAuthButton } from "@/components/auth/social-auth-button";
 import { api } from "@/lib/api";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Circle, LayoutGrid } from "lucide-react";
@@ -64,30 +70,40 @@ function IntegrationsPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {integrations.map((integration) => {
-          const isLinked = linkedAccounts.includes(integration.id) || integration.required;
-          
+          const isLinked =
+            linkedAccounts.includes(integration.id) || integration.required;
+
           return (
-            <Card key={integration.id} className="relative overflow-hidden group border-foreground/5 bg-muted/10 hover:bg-muted/20 transition-all duration-300">
+            <Card
+              key={integration.id}
+              className="relative overflow-hidden group border-foreground/5 bg-muted/10 hover:bg-muted/20 transition-all duration-300"
+            >
               <CardHeader className="pb-4">
                 <div className="flex justify-between items-start mb-2">
                   <div className="size-12 rounded-xl bg-background border border-foreground/5 flex items-center justify-center shadow-xs">
-                    <SocialAuthButton 
-                      provider={integration.provider} 
-                      showIcon={true} 
-                      variant="ghost" 
-                      size="icon" 
+                    <SocialAuthButton
+                      provider={integration.provider}
+                      showIcon={true}
+                      variant="ghost"
+                      size="icon"
                       className="pointer-events-none"
                     >
                       <span className="sr-only">{integration.name}</span>
                     </SocialAuthButton>
                   </div>
                   {isLinked ? (
-                    <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 gap-1">
+                    <Badge
+                      variant="secondary"
+                      className="bg-emerald-500/10 text-emerald-500 border-emerald-500/20 gap-1"
+                    >
                       <CheckCircle2 className="size-3" />
                       Connected
                     </Badge>
                   ) : (
-                    <Badge variant="secondary" className="text-muted-foreground border-foreground/10 gap-1">
+                    <Badge
+                      variant="secondary"
+                      className="text-muted-foreground border-foreground/10 gap-1"
+                    >
                       <Circle className="size-3" />
                       Disconnected
                     </Badge>
@@ -106,8 +122,8 @@ function IntegrationsPage() {
                     </Link>
                   </Button>
                 ) : (
-                  <SocialAuthButton 
-                    provider={integration.provider} 
+                  <SocialAuthButton
+                    provider={integration.provider}
                     className="w-full"
                     variant="outline"
                   >
@@ -124,10 +140,15 @@ function IntegrationsPage() {
       </div>
 
       <div className="mt-12 p-6 rounded-2xl border border-dashed border-foreground/10 bg-muted/5">
-        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">Upcoming Integrations</h3>
+        <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
+          Upcoming Integrations
+        </h3>
         <div className="flex flex-wrap gap-4 opacity-50 grayscale">
           {["GitHub", "Slack", "Jira", "Notion"].map((item) => (
-            <div key={item} className="px-4 py-2 rounded-lg bg-background border border-foreground/5 text-sm font-medium">
+            <div
+              key={item}
+              className="px-4 py-2 rounded-lg bg-background border border-foreground/5 text-sm font-medium"
+            >
               {item}
             </div>
           ))}
