@@ -28,6 +28,22 @@ export class IntegrationsController {
           };
         }
       },
+      getLinearIssues: async () => {
+        try {
+          const issues = await this.linearService.getIssues(req.user.id);
+          return {
+            status: 200,
+            body: issues,
+          };
+        } catch (error) {
+          return {
+            status: 401,
+            body: {
+              message: error.message || "Failed to fetch Linear issues",
+            },
+          };
+        }
+      },
     });
   }
 }

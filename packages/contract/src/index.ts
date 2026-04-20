@@ -75,5 +75,23 @@ export const contract = c.router({
       },
       summary: "Get all Linear teams for the linked account",
     },
+    getLinearIssues: {
+      method: "GET",
+      path: "/integrations/linear/issues",
+      responses: {
+        200: z.array(
+          z.object({
+            id: z.string(),
+            identifier: z.string(),
+            title: z.string(),
+            status: z.string(),
+            priority: z.number(),
+            createdAt: z.string(),
+          }),
+        ),
+        401: z.object({ message: z.string() }),
+      },
+      summary: "Get all Linear issues assigned to the viewer",
+    },
   },
 });

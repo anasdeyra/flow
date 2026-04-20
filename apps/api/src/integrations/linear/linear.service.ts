@@ -41,6 +41,27 @@ export class LinearService {
     }));
   }
 
+  async getIssues(userId: number) {
+    const client = await this.getClient(userId);
+    const me = await client.viewer;
+    const issues = await me.assignedIssues();
+
+    // Map issues and fetch their state names
+    return Promise.all(
+      issues.nodes.map(async (issue) => {
+        const state = await issue.state;
+        return {
+          id: issue.id,
+          identifier: issue.identifier,
+          title: issue.title,
+          status: state?.name || "Unknown",
+          priority: issue.priority,
+          createdAt: issue.createdAt.toISOString(),
+        };
+      }),
+    );
+  }
+
   async handleWebhook(payload: any) {
     // TODO: Implement webhook logic for Linear using SDK types if available
     console.log("Linear Webhook received:", payload);

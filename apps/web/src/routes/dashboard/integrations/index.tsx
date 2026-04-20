@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Circle, LayoutGrid } from "lucide-react";
+import { SOCIAL_PROVIDERS } from "@/lib/constants/providers";
 
 export const Route = createFileRoute("/dashboard/integrations/")({
   component: IntegrationsPage,
@@ -81,15 +82,11 @@ function IntegrationsPage() {
               <CardHeader className="pb-4">
                 <div className="flex justify-between items-start mb-2">
                   <div className="size-12 rounded-xl bg-background border border-foreground/5 flex items-center justify-center shadow-xs">
-                    <SocialAuthButton
-                      provider={integration.provider}
-                      showIcon={true}
-                      variant="ghost"
-                      size="icon"
-                      className="pointer-events-none"
-                    >
-                      <span className="sr-only">{integration.name}</span>
-                    </SocialAuthButton>
+                    {(() => {
+                      const ProviderIcon =
+                        SOCIAL_PROVIDERS[integration.provider].Icon;
+                      return <ProviderIcon className="size-5" />;
+                    })()}
                   </div>
                   {isLinked ? (
                     <Badge
