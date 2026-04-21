@@ -21,6 +21,7 @@ export const globalEnvSchema = z.object({
   LINEAR_CLIENT_ID: z.string(),
   LINEAR_CLIENT_SECRET: z.string(),
   LINEAR_CALLBACK_URL: z.string().optional(),
+  GOOGLE_GENAI_API_KEY: z.string(),
 });
 
 /**
