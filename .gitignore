@@ -36,3 +36,9 @@ tmp/
 coverage/
 .next/
 .serverless/
+
+# Database
+*.db
+*.db-journal
+drizzle/
+.drizzle/

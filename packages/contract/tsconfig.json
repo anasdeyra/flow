@@ -3,8 +3,13 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
-    "composite": true
+    "composite": false
   },
-  "include": ["src/**/*.ts"],
+  "include": [
+    "src/index.ts",
+    "src/auth.ts",
+    "src/integrations/linear.ts",
+    "src/integrations/gemini.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

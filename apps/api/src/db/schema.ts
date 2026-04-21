@@ -29,7 +29,18 @@ export const accounts = sqliteTable(
   }),
 );
 
+export const status = sqliteTable("status", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  key: text("key").notNull().unique(), // e.g., 'linear_sync_last_run'
+  value: text("value"),
+  updatedAt: integer("updated_at", { mode: "timestamp" }).$defaultFn(
+    () => new Date(),
+  ),
+});
+
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
 export type Account = typeof accounts.$inferSelect;
 export type NewAccount = typeof accounts.$inferInsert;
+export type Status = typeof status.$inferSelect;
+export type NewStatus = typeof status.$inferInsert;

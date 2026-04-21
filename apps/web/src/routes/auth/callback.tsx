@@ -22,7 +22,7 @@ function AuthCallback() {
   useEffect(() => {
     if (search.token) {
       login(search.token);
-      navigate({ to: "/dashboard" });
+      navigate({ to: "/" });
     } else {
       navigate({ to: "/" });
     }

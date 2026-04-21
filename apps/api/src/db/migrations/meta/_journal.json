@@ -8,6 +8,13 @@
       "when": 1776697732644,
       "tag": "0000_third_pixie",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1776767331826,
+      "tag": "0001_overjoyed_the_hood",
+      "breakpoints": true
     }
   ]
 }
