@@ -15,6 +15,34 @@
       "when": 1776767331826,
       "tag": "0001_overjoyed_the_hood",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1777701168250,
+      "tag": "0002_far_gateway",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1777884197617,
+      "tag": "0003_fantastic_leo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1777898835786,
+      "tag": "0004_pale_the_call",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1777900317898,
+      "tag": "0005_living_iron_patriot",
+      "breakpoints": true
     }
   ]
 }

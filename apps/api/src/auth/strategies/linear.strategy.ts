@@ -32,24 +32,42 @@ export class LinearStrategy extends PassportStrategy(Strategy, "linear") {
     refreshToken: string,
     _profile: any,
   ) {
-    // Current user is passed in req.user due to AuthGuard('jwt') before AuthGuard('linear')
-    const userId = req.user.id;
+    try {
+      // Current user is passed in req.user due to AuthGuard('jwt') before AuthGuard('linear')
+      const userId = req.user?.id;
+      if (!userId) {
+        console.error("LinearStrategy: No user found in request");
+        throw new Error("Unauthorized");
+      }
 
-    const client = new LinearClient({ accessToken });
-    const me = await client.viewer;
+      console.log(`LinearStrategy: Fetching viewer for user ${userId}`);
+      const client = new LinearClient({ accessToken });
+      const me = await client.viewer;
 
-    const profileData = {
-      email: me.email,
-      name: me.name,
-      avatarUrl: me.avatarUrl,
-      provider: "linear",
-      providerAccountId: me.id,
-      accessToken,
-      refreshToken,
-      scope: "read,write",
-    };
+      if (!me) {
+        console.error("LinearStrategy: Failed to fetch viewer from Linear");
+        throw new Error("Failed to fetch Linear profile");
+      }
 
-    await this.authService.linkAccount(userId, profileData);
-    return profileData;
+      const profileData = {
+        email: me.email,
+        name: me.name,
+        avatarUrl: me.avatarUrl,
+        provider: "linear",
+        providerAccountId: me.id,
+        accessToken,
+        refreshToken,
+        // Linear tokens expire ~10h; set a conservative estimate if not provided
+        expiresAt: Math.floor(Date.now() / 1000) + 36000,
+        scope: "read,write",
+      };
+
+      console.log(`LinearStrategy: Linking account for ${me.email}`);
+      await this.authService.linkAccount(userId, profileData);
+      return profileData;
+    } catch (error) {
+      console.error("LinearStrategy Error:", error);
+      throw error;
+    }
   }
 }

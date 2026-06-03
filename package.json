@@ -4,13 +4,14 @@
   "packageManager": "pnpm@9.11.0",
   "private": true,
   "description": "Monorepo root for Flow",
-  "main": "index.js",
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "eslint .",
+    "lint": "turbo lint -- --fix",
+    "typecheck": "turbo typecheck",
     "test": "turbo test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "knip": "knip"
   },
   "keywords": [],
   "author": "",
@@ -20,17 +21,12 @@
     "@types/node": "^22.10.0",
     "eslint": "^9.16.0",
     "husky": "^9.1.7",
+    "knip": "^6.11.0",
     "lint-staged": "^16.4.0",
-    "prettier": "^3.8.3",
-    "tsup": "^8.5.1",
-    "tsx": "^4.21.0",
     "turbo": "^2.3.3",
     "typescript": "^5.7.3"
   },
   "lint-staged": {
     "*.ts": "eslint . --fix"
-  },
-  "dependencies": {
-    "zod": "^3.23.8"
   }
 }

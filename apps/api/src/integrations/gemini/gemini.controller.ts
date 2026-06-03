@@ -31,6 +31,14 @@ export class GeminiController {
           };
         }
       },
+      getStatus: async () => {
+        return {
+          status: 200,
+          body: {
+            enabled: this.geminiService.isEnabled(),
+          },
+        };
+      },
     });
   }
 }

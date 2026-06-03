@@ -12,9 +12,23 @@
         "!.next/cache/**"
       ]
     },
+    "lint": {
+      "cache": true,
+      "persistent": true,
+      "dependsOn": []
+    },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ],
+      "outputs": []
     }
   }
 }

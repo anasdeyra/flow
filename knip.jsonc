@@ -1,0 +1,29 @@
+{
+  "$schema": "https://knip.dev/schema.json",
+  "workspaces": {
+    ".": {
+      "ignoreDependencies": ["@flow/eslint-config"],
+      "husky": true,
+      "lint-staged": true
+    },
+    "apps/web": {
+      "vite": true,
+      "tailwind": {
+        "config": "src/index.css"
+      },
+      "eslint": true,
+      "ignore": ["src/components/ui/**"]
+    },
+    "apps/api": {
+      "entry": ["src/main.ts"],
+      "drizzle": true,
+      "eslint": true
+    },
+    "packages/eslint-config": {
+      "entry": ["base.js"]
+    },
+    "packages/*": {
+      "entry": ["src/index.ts"]
+    }
+  }
+}

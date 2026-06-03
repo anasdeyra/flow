@@ -33,9 +33,7 @@ export class AuthController {
   @Get("auth/discord/callback")
   @UseGuards(AuthGuard("jwt"), AuthGuard("discord"))
   async discordLinkRedirect(@Res() res) {
-    res.redirect(
-      `${env.VITE_FRONTEND_URL}/dashboard/integrations?linked=discord`,
-    );
+    res.redirect(`${env.VITE_FRONTEND_URL}/app/onboarding?linked=discord`);
   }
 
   @Get("auth/linear")
@@ -47,9 +45,7 @@ export class AuthController {
   @Get("auth/linear/callback")
   @UseGuards(AuthGuard("jwt"), AuthGuard("linear"))
   async linearLinkRedirect(@Res() res) {
-    res.redirect(
-      `${env.VITE_FRONTEND_URL}/dashboard/integrations?linked=linear`,
-    );
+    res.redirect(`${env.VITE_FRONTEND_URL}/app/onboarding?linked=linear`);
   }
 
   @TsRestHandler(contract.auth)
@@ -75,6 +71,33 @@ export class AuthController {
             success: true,
             message: result.message,
           },
+        };
+      },
+      unlinkAccount: async ({ body }) => {
+        const result = await this.authService.unlinkAccount(
+          req.user.id,
+          body.provider,
+        );
+        return {
+          status: 200,
+          body: {
+            success: true,
+            message: result.message,
+          },
+        };
+      },
+      completeOnboarding: async ({ body }) => {
+        await this.authService.completeOnboarding(req.user.id, body.role);
+        return {
+          status: 200,
+          body: { success: true },
+        };
+      },
+      updateRole: async ({ body }) => {
+        await this.authService.updateUserRole(req.user.id, body.role);
+        return {
+          status: 200,
+          body: { success: true },
         };
       },
     });

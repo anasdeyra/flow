@@ -9,6 +9,7 @@
     "baseUrl": ".",
     "moduleResolution": "bundler",
     "strictNullChecks": true,
+    "strict": true,
     "paths": {
       "@/*": ["./src/*"],
       "@flow/*": ["../../packages/*/src"]

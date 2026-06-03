@@ -2,6 +2,8 @@ import { Injectable, Inject } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { DRIZZLE } from "../db/db.module";
 import { users, accounts, NewUser, NewAccount } from "../db/schema";
+import { env } from "@flow/env";
+import { encrypt } from "../lib/crypto";
 import { eq, and } from "drizzle-orm";
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import * as schema from "../db/schema";
@@ -37,7 +39,17 @@ export class AuthService {
       .limit(1);
 
     if (existingAccount) {
-      // Update tokens if they changed?
+      // Update tokens if they changed
+      await this.db
+        .update(accounts)
+        .set({
+          accessToken: profile.accessToken ?? existingAccount.accessToken,
+          refreshToken: profile.refreshToken ?? existingAccount.refreshToken,
+          expiresAt: profile.expiresAt ?? existingAccount.expiresAt,
+          scope: profile.scope ?? existingAccount.scope,
+        })
+        .where(eq(accounts.id, existingAccount.id));
+
       return this.db
         .select()
         .from(users)
@@ -93,12 +105,22 @@ export class AuthService {
   }
 
   async linkAccount(userId: number, profile: any) {
+    const accessToken =
+      profile.provider === "gitlab"
+        ? encrypt(profile.accessToken, env.ENCRYPTION_SECRET)
+        : profile.accessToken;
+
+    const refreshToken =
+      profile.provider === "gitlab" && profile.refreshToken
+        ? encrypt(profile.refreshToken, env.ENCRYPTION_SECRET)
+        : profile.refreshToken;
+
     const newAccount: NewAccount = {
       userId,
       provider: profile.provider,
       providerAccountId: profile.providerAccountId,
-      accessToken: profile.accessToken,
-      refreshToken: profile.refreshToken,
+      accessToken,
+      refreshToken,
       expiresAt: profile.expiresAt,
       scope: profile.scope,
     };
@@ -131,6 +153,13 @@ export class AuthService {
     return { success: true, message: "Account linked" };
   }
 
+  async unlinkAccount(userId: number, provider: string) {
+    await this.db
+      .delete(accounts)
+      .where(and(eq(accounts.userId, userId), eq(accounts.provider, provider)));
+    return { success: true, message: "Account unlinked" };
+  }
+
   async linkAccountManual(userId: number, provider: string, apiKey: string) {
     if (provider === "linear") {
       const { LinearClient } = await import("@linear/sdk");
@@ -143,6 +172,21 @@ export class AuthService {
         email: viewer.email,
         name: viewer.name,
         avatarUrl: viewer.avatarUrl,
+        accessToken: apiKey,
+      });
+    }
+
+    if (provider === "gitlab") {
+      const { Gitlab } = await import("@gitbeaker/rest");
+      const client = new Gitlab({ token: apiKey });
+      const user = await client.Users.showCurrentUser();
+
+      return this.linkAccount(userId, {
+        provider: "gitlab",
+        providerAccountId: user.id.toString(),
+        email: user.email,
+        name: user.username,
+        avatarUrl: user.avatar_url,
         accessToken: apiKey,
       });
     }
@@ -168,5 +212,15 @@ export class AuthService {
       ...user,
       accounts: linkedAccounts.map((a) => a.provider),
     };
+  }
+  async completeOnboarding(userId: number, role: string) {
+    await this.db
+      .update(users)
+      .set({ onboardingCompleted: true, role })
+      .where(eq(users.id, userId));
+  }
+
+  async updateUserRole(userId: number, role: string) {
+    await this.db.update(users).set({ role }).where(eq(users.id, userId));
   }
 }

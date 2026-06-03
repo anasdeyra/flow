@@ -1,4 +1,3 @@
-import { Kanban } from "lucide-react";
 
 export function Footer() {
   return (
@@ -6,9 +5,11 @@ export function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-              <Kanban className="size-4 text-primary-foreground" />
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="flow"
+              className="size-8 rounded-lg shadow-sm"
+            />
             <span className="text-base font-bold tracking-tight text-foreground">
               flow
             </span>

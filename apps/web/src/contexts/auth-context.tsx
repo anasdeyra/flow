@@ -1,13 +1,24 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+
+import { z } from "zod";
+import { UserSchema } from "@flow/contract";
 
 interface AuthContextType {
   token: string | null;
-  user: any | null;
+  user: z.infer<typeof UserSchema> | null;
   isLoading: boolean;
   login: (token: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
+  refresh: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -16,9 +27,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(
     localStorage.getItem("flow_auth_token"),
   );
-  const [user, setUser] = useState<any | null>(null);
-
-  const { data: me, isLoading } = api.auth.getMe.useQuery(
+  const queryClient = useQueryClient();
+  const {
+    data: me,
+    isLoading,
+    refetch,
+  } = api.auth.getMe.useQuery(
     ["me"],
     {},
     {
@@ -28,23 +42,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
   );
 
+  const user = me?.status === 200 ? me.body : null;
+
+  const logout = useCallback(() => {
+    localStorage.removeItem("flow_auth_token");
+    setToken(null);
+    queryClient.clear();
+  }, [queryClient]);
+
   useEffect(() => {
-    if (me?.status === 200) {
-      setUser(me.body);
-    } else if (me && me.status !== 200) {
-      logout();
+    if (me && me.status !== 200) {
+      Promise.resolve().then(() => logout());
     }
-  }, [me]);
+  }, [me, logout]);
 
   const login = (newToken: string) => {
     localStorage.setItem("flow_auth_token", newToken);
     setToken(newToken);
   };
 
-  const logout = () => {
-    localStorage.removeItem("flow_auth_token");
-    setToken(null);
-    setUser(null);
+  const refresh = async () => {
+    await refetch();
   };
 
   return (
@@ -56,6 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         logout,
         isAuthenticated: !!token,
+        refresh,
       }}
     >
       {children}

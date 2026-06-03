@@ -49,4 +49,8 @@ export class GeminiService implements OnModuleInit {
   getAI() {
     return this.ai;
   }
+
+  isEnabled() {
+    return !!this.ai;
+  }
 }

@@ -38,7 +38,7 @@ const chartConfig = {
 
 export function ProjectChart() {
   return (
-    <Card className="border-foreground/5 bg-muted/20 backdrop-blur-sm overflow-hidden group">
+    <Card className="border-foreground/5 bg-muted/20 backdrop-blur-sm overflow-hidden group h-full flex flex-col">
       <CardHeader className="pb-2">
         <CardTitle className="text-xl">Team Velocity</CardTitle>
         <CardDescription className="text-base">

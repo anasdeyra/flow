@@ -19,4 +19,14 @@ export const geminiContract = c.router({
     },
     summary: "Generate content using Google Gemini",
   },
+  getStatus: {
+    method: "GET",
+    path: "/integrations/gemini/status",
+    responses: {
+      200: z.object({
+        enabled: z.boolean(),
+      }),
+    },
+    summary: "Check if Gemini AI features are enabled",
+  },
 });

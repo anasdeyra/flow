@@ -1,16 +1,11 @@
 import { z } from "zod";
 
-/**
- * Global shared environment variables across the monorepo.
- */
-export const globalEnvSchema = z.object({
+export const serverSchema = z.object({
   NODE_ENV: z
     .enum(["development", "production", "test"])
     .default("development"),
   PORT: z.coerce.number().default(3000),
   DATABASE_URL: z.string().default("sqlite.db"),
-  VITE_API_BASE_URL: z.string().default("http://localhost:3001"),
-  VITE_FRONTEND_URL: z.string().default("http://localhost:5173"),
   JWT_SECRET: z.string().default("development_secret_keys_only"),
   GITLAB_CLIENT_ID: z.string(),
   GITLAB_CLIENT_SECRET: z.string(),
@@ -21,55 +16,74 @@ export const globalEnvSchema = z.object({
   LINEAR_CLIENT_ID: z.string(),
   LINEAR_CLIENT_SECRET: z.string(),
   LINEAR_CALLBACK_URL: z.string().optional(),
-  GOOGLE_GENAI_API_KEY: z.string(),
+  GOOGLE_GENAI_API_KEY: z.string().optional(),
+  ENCRYPTION_SECRET: z
+    .string()
+    .min(32, "ENCRYPTION_SECRET must be at least 32 characters")
+    .default("development_encryption_secret_must_be_32_chars"),
 });
 
+export const clientSchema = z.object({
+  VITE_API_BASE_URL: z.string().default("http://localhost:3001"),
+  VITE_FRONTEND_URL: z.string().default("http://localhost:5173"),
+});
+
+const _baseSchema = serverSchema.merge(clientSchema);
+type _RawEnv = z.infer<typeof _baseSchema>;
+
+// Callback URLs are optional inputs but always-present strings after derivation
+export type Env = Omit<
+  _RawEnv,
+  "GITLAB_CALLBACK_URL" | "DISCORD_CALLBACK_URL" | "LINEAR_CALLBACK_URL"
+> & {
+  GITLAB_CALLBACK_URL: string;
+  DISCORD_CALLBACK_URL: string;
+  LINEAR_CALLBACK_URL: string;
+};
+
+export type ClientEnv = z.infer<typeof clientSchema>;
+
+function _deriveCallbackUrls(raw: _RawEnv): Env {
+  const api = raw.VITE_API_BASE_URL.replace(/\/$/, "");
+  const frontend = raw.VITE_FRONTEND_URL.replace(/\/$/, "");
+
+  return {
+    ...raw,
+    VITE_API_BASE_URL: api,
+    VITE_FRONTEND_URL: frontend,
+    GITLAB_CALLBACK_URL:
+      raw.GITLAB_CALLBACK_URL ?? `${api}/api/auth/gitlab/callback`,
+    DISCORD_CALLBACK_URL:
+      raw.DISCORD_CALLBACK_URL ?? `${api}/api/auth/discord/callback`,
+    LINEAR_CALLBACK_URL:
+      raw.LINEAR_CALLBACK_URL ?? `${api}/api/auth/linear/callback`,
+  };
+}
+
 /**
- * Creates and parses app-specific environment variables merged with the global ones.
- * @param appSchema App-specific Zod schema object
- * @param source The source to parse (e.g. process.env or import.meta.env)
- * @returns The strongly-typed environment variables
+ * Parses and validates environment variables against the base schema merged
+ * with an optional app-specific extension. Throws on any validation failure.
  */
-export function createEnv<T extends z.ZodRawShape>(
-  appSchema: T = {} as T,
-  source?: Record<string, unknown>,
-) {
-  const actualSource =
-    source || (typeof process !== "undefined" ? process.env : {});
-  const finalSchema = globalEnvSchema.extend(appSchema).transform((data) => {
-    const apiBase = String(
-      data.VITE_API_BASE_URL || "http://localhost:3001",
-    ).replace(/\/$/, "");
-    const frontendBase = String(
-      data.VITE_FRONTEND_URL || "http://localhost:5173",
-    ).replace(/\/$/, "");
+export function createEnv<T extends z.ZodRawShape = Record<never, never>>(
+  appSchema: T,
+  source: Record<string, string | undefined>,
+): Env & z.infer<z.ZodObject<T>> {
+  const merged = _baseSchema.merge(z.object(appSchema));
+  const result = merged.safeParse(source);
 
-    return {
-      ...data,
-      // Provide clean aliases for backend use
-      VITE_API_BASE_URL: apiBase,
-      VITE_FRONTEND_URL: frontendBase,
-      GITLAB_CALLBACK_URL:
-        data.GITLAB_CALLBACK_URL || `${apiBase}/api/auth/gitlab/callback`,
-      DISCORD_CALLBACK_URL:
-        data.DISCORD_CALLBACK_URL || `${apiBase}/api/auth/discord/callback`,
-      LINEAR_CALLBACK_URL:
-        data.LINEAR_CALLBACK_URL || `${apiBase}/api/auth/linear/callback`,
-    };
-  });
-
-  const parsed = finalSchema.safeParse(actualSource);
-
-  if (!parsed.success) {
-    if (typeof window === "undefined") {
-      console.error(
-        "❌ Invalid environment variables:",
-        parsed.error.flatten().fieldErrors,
-      );
-    }
-    // In browser we might want to just log it if we are in dev
-    return source as any; // Fallback to avoid breaking everything if one var is missing in client
+  if (!result.success) {
+    const fieldErrors = result.error.flatten().fieldErrors as Record<
+      string,
+      string[] | undefined
+    >;
+    const details = Object.entries(fieldErrors)
+      .map(([k, v]) => `  ${k}: ${v?.join(", ")}`)
+      .join("\n");
+    throw new Error(`Invalid environment variables:\n${details}`);
   }
 
-  return parsed.data;
+  const derived = _deriveCallbackUrls(result.data as _RawEnv);
+  // Spread result.data first so app-specific fields (T) are present,
+  // then overwrite base fields with normalized/derived values.
+  return { ...result.data, ...derived } as Env & z.infer<z.ZodObject<T>>;
 }

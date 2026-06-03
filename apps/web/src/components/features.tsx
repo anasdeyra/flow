@@ -4,7 +4,8 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { Kanban, Github, GitMerge, Layout, Zap, Shield } from "lucide-react";
+import { Kanban, GitMerge, Layout, Zap, Shield } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 const features = [
   {
@@ -17,7 +18,7 @@ const features = [
     title: "Native Integration",
     description:
       "Automatic mapping between your issues, branches, and pull requests without effort.",
-    icon: <Github className="size-6" />,
+    icon: <SiGithub className="size-6" />,
   },
   {
     title: "Code-First Delivery",
